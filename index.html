@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Глория Талипова — стиль блога</title>
+<!-- v2 (04.12): шрифты заказчицы ONDER + YOUNGLOVEES, тёмный фон листа. Прошлая версия — board_v1.html -->
+<style>
+@font-face { font-family: Onder; src: url(fonts/ONDER-REGULAR.TTF); }
+@font-face { font-family: Younglovees; src: url(fonts/YOUNGLOVEES.TTF); }
+:root {
+  --paper: #F1EADC; --green: #194A37; --teal: #648C82; --gray: #84937D;
+  --red: #B81617; --barn: #7E0D09; --ink: #1A1410; --dark: #15110F; --card: #221C19; --mute: #9C9087;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--dark); }
+body { font-family: Onder, sans-serif; color: var(--paper); position: relative; }
+body::after { content: ""; position: absolute; inset: 0; opacity: .12; mix-blend-mode: overlay; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+
+/* ONDER — широкие прописные; YOUNGLOVEES — каллиграфия, строчными */
+.w { font-family: Onder; text-transform: uppercase; line-height: 1.45; white-space: nowrap; }
+.h { font-family: Younglovees; text-transform: lowercase; line-height: 1; white-space: nowrap; }
+
+/* --- шапка борда --- */
+.top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+.top .w { font-size: 74px; color: var(--paper); }
+.top .h { font-size: 120px; color: var(--red); margin: -6px 0 0 6px; }
+.top .meta { font-size: 15px; text-transform: uppercase; text-align: right; line-height: 2.5; color: var(--mute); }
+
+.lbl { font-size: 15px; text-transform: uppercase; margin-bottom: 18px; color: var(--mute); letter-spacing: .04em; }
+
+.sw { display: flex; gap: 12px; margin-bottom: 18px; }
+.sw div { flex: 1; height: 150px; border-radius: 6px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+  font-size: 13px; text-transform: uppercase; line-height: 2.5; }
+.sw b { font-family: Younglovees; font-weight: 400; font-size: 46px; line-height: .9; text-transform: lowercase; }
+
+.type { display: flex; gap: 12px; margin-bottom: 56px; }
+.type > div { flex: 1; min-width: 0; overflow: hidden; background: var(--card); border-radius: 6px; padding: 24px 26px 28px; }
+.type small { display: block; font-size: 12px; text-transform: uppercase; color: var(--mute); margin-bottom: 18px; line-height: 2.5; }
+.type .name { font-size: 12px; color: var(--red); margin-bottom: 10px; }
+.abc { font-size: 12px; color: var(--mute); margin-top: 16px; line-height: 2.5; }
+
+/* --- сетка ленты --- */
+.grid { display: grid; grid-template-columns: repeat(3, 500px); gap: 16px; }
+.cell { width: 500px; height: 625px; overflow: hidden; border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+.tile { width: 1080px; height: 1350px; transform: scale(.46296); transform-origin: 0 0; position: relative; overflow: hidden; }
+
+.tile .hd { position: absolute; top: 58px; left: 64px; right: 64px; display: flex; justify-content: space-between;
+  font-size: 22px; text-transform: uppercase; line-height: 2.5; }
+.tile .hd span:last-child { text-align: right; }
+.tile .big { position: absolute; left: 64px; }
+.tile .big .w { display: block; line-height: 1.85; }
+.tile .big .h { display: block; }
+.tile .ft { position: absolute; left: 64px; bottom: 62px; font-size: 22px; text-transform: uppercase; line-height: 2.5; }
+.tile .ar { position: absolute; right: 64px; bottom: 50px; font-size: 60px; line-height: 1; }
+
+.paper { background: var(--paper); color: var(--barn); }
+.green { background: var(--green); color: var(--paper); }
+.red { background: var(--red); color: var(--paper); }
+.barn { background: var(--barn); color: var(--paper); }
+.photo { color: var(--paper); background: radial-gradient(70% 60% at 60% 40%, #4a5e52 0%, #22342b 55%, #0f1a15 100%); }
+.grain::after { content: ""; position: absolute; inset: 0; opacity: .22; mix-blend-mode: overlay; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+.pl { display: inline-block; background: var(--red); color: var(--paper); padding: .12em .22em .02em; }
+
+.rub { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.rub div { border-radius: 6px; padding: 22px 24px; min-height: 230px; }
+.rub b { display: block; font-family: Younglovees; font-weight: 400; font-size: 54px; line-height: .9; text-transform: lowercase; margin-bottom: 12px; }
+.rub p { font-size: 13px; line-height: 2.5; text-transform: uppercase; }
+
+/* --- лист вписывается в ширину окна (zoom ставит скрипт после подгонки .fit) --- */
+html, body { width: auto; }
+body { padding: 0; overflow-x: hidden; }
+.sheet { width: 1660px; padding: 64px; position: relative; margin: 0 auto; }
+.sec { margin-top: 96px; }
+.sec-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 28px; margin-bottom: 34px; border-top: 1px solid #3a302b; padding-top: 34px; }
+.sec-h .w { font-size: 46px; }
+.sec-h .h { font-size: 190px; color: var(--red); }
+.sec-h .n { white-space: nowrap; margin-left: auto; align-self: center; font-size: 14px; color: var(--mute); text-transform: uppercase; line-height: 2.5; }
+.t { font-size: 14px; line-height: 2.4; text-transform: uppercase; }
+
+/* рилс */
+.reel { display: grid; grid-template-columns: 430px 1fr; gap: 72px; align-items: center; }
+.phone { width: 430px; padding: 14px; border-radius: 58px; background: #050403; box-shadow: 0 0 0 2px #3a302b, 0 30px 80px rgba(0,0,0,.6); position: relative; }
+.phone video { display: block; width: 402px; height: 714px; border-radius: 46px; object-fit: cover; background: #000; }
+.phone::before { content: ""; position: absolute; top: 28px; left: 50%; width: 110px; height: 30px; margin-left: -55px; border-radius: 20px; background: #050403; z-index: 2; }
+.how { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.how div { background: var(--card); border-radius: 6px; padding: 26px 28px; }
+.how b { display: block; font-family: Younglovees; font-weight: 400; font-size: 118px; line-height: .9; color: var(--red); margin-bottom: 14px; text-transform: lowercase; }
+.how p { font-size: 13px; line-height: 2.4; text-transform: uppercase; color: var(--paper); }
+
+/* выжимка */
+.who { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.who div { border-radius: 6px; padding: 28px 30px 32px; min-height: 330px; display: flex; flex-direction: column; }
+.who small { font-size: 13px; line-height: 2.5; text-transform: uppercase; opacity: .7; }
+.who b { font-family: Younglovees; font-weight: 400; font-size: 150px; line-height: .95; text-transform: lowercase; margin: 6px 0 14px; }
+.who p { font-size: 13px; line-height: 2.4; text-transform: uppercase; margin-top: auto; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 12px; }
+.three div { background: var(--paper); color: var(--barn); border-radius: 6px; padding: 26px 30px 10px; display: flex; flex-direction: column; }
+.three .w { font-size: 30px; }
+.three .h { font-size: 120px; margin: -10px 0 0 120px; color: var(--red); }
+
+.hooks { border-radius: 6px; overflow: hidden; }
+.hooks .r { display: grid; grid-template-columns: 520px 1fr; border-bottom: 1px solid #3a302b; }
+.hooks .r > div { padding: 22px 28px; }
+.hooks .r > div:first-child { font-size: 12px; line-height: 2.4; text-transform: uppercase; color: var(--mute); background: var(--card); }
+.hooks .r > div:last-child { font-size: 19px; line-height: 2; text-transform: uppercase; color: var(--paper); }
+.hooks .hd > div { font-size: 12px !important; color: var(--mute) !important; background: transparent !important; padding-top: 0 !important; }
+
+.week { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 10px; }
+.week div { overflow: hidden; border-radius: 6px; padding: 20px 16px 22px; min-height: 300px; display: flex; flex-direction: column; }
+.week .d { font-size: 30px; line-height: 1.6; }
+.week .k { font-size: 11px; line-height: 2.4; text-transform: uppercase; opacity: .7; margin-bottom: 12px; }
+.week b { font-family: Younglovees; font-weight: 400; font-size: 72px; line-height: .8; white-space: normal; text-transform: lowercase; }
+.week p { font-size: 10px; line-height: 2.3; text-transform: uppercase; margin-top: auto; }
+
+.series { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 12px; margin-top: 12px; }
+.series > div { border-radius: 6px; padding: 34px 36px; }
+.series .w { font-size: 40px; line-height: 1.8; }
+.series .h { font-size: 220px; color: var(--paper); }
+.series ol { list-style: none; counter-reset: s; }
+.series li { counter-increment: s; display: grid; grid-template-columns: 70px 1fr; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(241,234,220,.18); font-size: 14px; line-height: 2.3; text-transform: uppercase; }
+.series li::before { content: counter(s, decimal-leading-zero); font-size: 22px; color: var(--red); }
+.endnote { margin-top: 90px; display: flex; flex-direction: column; gap: 10px; color: var(--mute); }
+.endnote .h { font-size: 170px; color: var(--red); }
+</style></head><body>
+<div class="sheet" id="sheet">
+
+<div class="top">
+  <div><div class="w fit" data-w="1100" data-max="74">глория талипова</div><div class="h">стиль блога</div></div>
+  <div class="meta">черновик стиля<br>декабрь 2026<br>лента 4:5 · рилсы 9:16</div>
+</div>
+
+<div class="lbl">Палитра</div>
+<div class="sw">
+  <div style="background:var(--paper); color:var(--barn)"><b>бумага</b>F1EADC · фон</div>
+  <div style="background:var(--green); color:var(--paper)"><b>зелёный</b>194A37</div>
+  <div style="background:var(--teal); color:var(--paper)"><b>бирюза</b>648C82</div>
+  <div style="background:var(--gray); color:var(--paper)"><b>олива</b>84937D</div>
+  <div style="background:var(--red); color:var(--paper)"><b>красный</b>B81617 · акцент</div>
+  <div style="background:var(--barn); color:var(--paper)"><b>бордо</b>7E0D09 · текст</div>
+</div>
+
+<div class="lbl" style="margin-top:44px">Шрифты</div>
+<div class="type">
+  <div><div class="name">ONDER</div><small>Заголовки и подписи — широкие прописные</small>
+    <div class="w fit" data-w="440" data-max="60" style="color:var(--paper)">бизнес — это</div>
+    <div class="abc">АБВГДЕЁЖЗИЙКЛМНОП<br>РСТУФХЦЧШЩЪЫЬЭЮЯ 0123456789</div></div>
+  <div><div class="name">YOUNGLOVEES</div><small>Акцент — каллиграфия, строчными, 1–2 слова</small>
+    <div class="h" style="font-size:104px; color:var(--red)">служение</div>
+    <div class="abc h" style="font-size:40px; color:var(--mute); text-transform:none">абвгдеёжзийклмнопрстуфхцчшщъыьэюя</div></div>
+  <div><div class="name">Плашка</div><small>Важное слово — белым на красном</small>
+    <div class="w" style="font-size:28px"><span class="pl">влияние</span></div>
+    <div class="w" style="font-size:13px; margin-top:22px; color:var(--mute); line-height:2.5">Глория Талипова<br>бизнес · семья · вера</div></div>
+</div>
+
+<div class="lbl">Как будет выглядеть лента</div>
+<style>
+/* v3 (04.12): лента по трём примерам заказчицы — живые фото (ч/б с зерном), слова на бумажных плашках, овальные окна,
+   звёзды-стикеры с рукописью, записка на скотче, календарь со стикерами, рамка в клетку, вырезка с облачками, «листай → дальше» */
+.feed { position: relative; }
+.feed .grid { display: grid; grid-template-columns: repeat(3, 500px); gap: 14px; justify-content: center; }
+.feed .cell { box-shadow: 0 16px 40px rgba(0,0,0,.55); }
+.ph { position: absolute; background-size: cover; background-position: center; }
+.bw { filter: grayscale(1) contrast(1.15) brightness(1.02); }
+.paperbg { background: var(--paper); }
+.handle { position: absolute; top: 46px; right: 56px; font-size: 18px; text-transform: lowercase; }
+.foot { position: absolute; left: 56px; bottom: 46px; font-size: 17px; text-transform: uppercase; }
+.foot b { font-weight: 400; color: var(--red); }
+.box { display: inline-block; background: var(--paper); color: var(--barn); padding: .14em .22em .02em; margin: 0 .06em .16em 0; }
+.lab { display: inline-block; background: #fff; color: var(--ink); padding: 10px 14px 4px; font-size: 22px; text-transform: uppercase; }
+.lab.sm { font-size: 15px; text-transform: none; font-family: Onder; line-height: 2; padding: 12px 16px; }
+.star { position: absolute; }
+.bar { position: absolute; left: 56px; right: 56px; bottom: 52px; height: 44px; border-radius: 22px; background: rgba(241,234,220,.9);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-size: 15px; color: var(--ink); text-transform: lowercase; }
+.bar i { position: absolute; left: 210px; top: 9px; width: 120px; height: 26px; border-radius: 13px; background: var(--ink); }
+.cal { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(5, 1fr); }
+.cal div { border-right: 2px solid rgba(241,234,220,.35); border-bottom: 2px solid rgba(241,234,220,.35); padding: 18px 20px; font-size: 30px; color: var(--paper); }
+.chk { position: absolute; inset: 0; border: 34px solid transparent;
+  border-image: repeating-linear-gradient(90deg, var(--red) 0 34px, transparent 34px 68px) 34; }
+.bubble { position: absolute; padding: 18px 30px 8px; background: #fff; color: var(--red); font-size: 40px; text-transform: uppercase;
+  clip-path: polygon(0 12%,6% 0,14% 10%,22% 0,30% 10%,38% 0,46% 10%,54% 0,62% 10%,70% 0,78% 10%,86% 0,94% 10%,100% 0,97% 50%,100% 100%,92% 90%,84% 100%,76% 90%,68% 100%,60% 90%,52% 100%,44% 90%,36% 100%,28% 90%,20% 100%,12% 90%,4% 100%,0 88%,3% 50%); }
+.tape { position: absolute; width: 170px; height: 54px; background: rgba(241,234,220,.55); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.note { position: absolute; background: #fbf7ef; color: var(--ink); box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+</style>
+<svg width="0" height="0" style="position:absolute">
+  <defs><symbol id="burst" viewBox="-50 -50 100 100"><polygon points="0,-50 9,-17 35,-35 17,-9 50,0 17,9 35,35 9,17 0,50 -9,17 -35,35 -17,9 -50,0 -17,-9 -35,-35 -9,-17"/></symbol>
+  <symbol id="spark" viewBox="-50 -50 100 100"><path d="M0-50C4-12 12-4 50 0C12 4 4 12 0 50C-4 12-12 4-50 0C-12-4-4-12 0-50Z"/></symbol></defs>
+</svg>
+<div class="feed">
+<div class="grid">
+
+  <!-- 1 знакомство: бордо, зелёная плашка с наклоном, ч/б портрет в овале, белые ярлыки -->
+  <div class="cell"><div class="tile barn grain">
+    <div class="handle">@gloria_talipova</div>
+    <div style="position:absolute; left:150px; top:250px; width:720px; height:760px; background:var(--green); transform:rotate(-4deg)"></div>
+    <div style="position:absolute; left:200px; top:230px; width:700px; height:760px; background:var(--paper)"></div>
+    <div class="ph bw" style="left:260px; top:290px; width:580px; height:640px; border-radius:50%; background-image:url(ph/g_portrait.jpg); background-position:50% 18%; background-size:cover"></div>
+    <div style="position:absolute; left:110px; top:860px; display:flex; flex-direction:column; align-items:flex-start; gap:12px">
+      <span class="lab">глория талипова</span>
+      <span class="lab" style="font-size:16px; background:var(--red); color:#fff">glory group · 14 лет</span>
+      <span class="lab sm">бизнес, семья и вера —<br>про то, как строить дело<br>и не терять себя</span></div>
+    <div class="foot" style="color:var(--paper)">глория талипова | бизнес · семья · вера</div>
+  </div></div>
+
+  <!-- 2 фото во весь кадр в бумажной рамке, слова на плашках -->
+  <div class="cell"><div class="tile" style="background:var(--paper)">
+    <div class="ph" style="left:40px; top:40px; right:40px; bottom:130px; background-image:url(ph/l7.jpg); filter:contrast(1.05) saturate(.9)"></div>
+    <div class="handle" style="color:#fff; top:66px; right:76px">@gloria_talipova</div>
+    <div style="position:absolute; left:110px; right:110px; top:470px; font-size:44px; line-height:1.95; text-transform:uppercase">
+      <span class="box">есть</span> <span class="box">разница</span> <span class="box">между</span> <span class="box">отдыхом</span>
+      <span class="box">и</span> <span class="box">побегом</span> <span class="box">от</span> <span class="box" style="background:var(--red); color:#fff">себя</span></div>
+    <div class="foot" style="bottom:54px; color:var(--barn)"><b>глория талипова</b> | семья</div>
+  </div></div>
+
+  <!-- 3 фото фоном, красная плашка с овальным окном, звёздочки -->
+  <div class="cell"><div class="tile">
+    <div class="ph" style="inset:0; background-image:url(ph/l1.jpg); background-position:0 50%"></div>
+    <div class="handle" style="color:#fff">@gloria_talipova</div>
+    <div style="position:absolute; left:150px; top:250px; width:780px; height:860px; background:var(--red); color:var(--paper); text-align:center">
+      <div style="margin-top:50px; font-size:32px; text-transform:uppercase; line-height:1.9">не каждая команда —<br>это семья</div>
+      <div class="ph" style="left:110px; top:280px; width:560px; height:360px; border-radius:50%; background-image:url(ph/g_team.jpg)"></div>
+      <div style="position:absolute; left:0; right:0; top:680px; font-family:Younglovees; font-size:200px; line-height:.8; text-transform:lowercase">наша — да</div></div>
+    <svg class="star" style="left:110px; top:290px" width="70" height="70" fill="#fff"><use href="#spark"/></svg>
+    <svg class="star" style="left:890px; top:1010px" width="90" height="90" fill="#fff"><use href="#spark"/></svg>
+    <div class="foot" style="color:#fff">глория талипова | бизнес</div>
+  </div></div>
+
+  <!-- 4 ч/б фото на бумаге, красная звезда с рукописью -->
+  <div class="cell"><div class="tile paperbg grain">
+    <div class="ph" style="inset:0 0 auto 0; height:640px; background-image:url(ph/l3.jpg); filter:saturate(.85)"></div>
+    <div class="ph bw" style="left:120px; top:150px; width:760px; height:520px; background-image:url(ph/l2.jpg); box-shadow:0 18px 40px rgba(0,0,0,.35)"></div>
+    <svg class="star" style="left:10px; top:650px" width="640" height="640" fill="var(--red)"><use href="#burst"/></svg>
+    <div style="position:absolute; left:60px; top:880px; width:540px; text-align:center; font-family:Younglovees; font-size:190px; line-height:.8; color:var(--paper); transform:rotate(-8deg); text-transform:lowercase">4 сына</div>
+    <div style="position:absolute; right:64px; top:800px; width:380px; font-size:22px; line-height:2.3; text-transform:uppercase; color:var(--barn); text-align:right">как я совмещаю<br>семью и бизнес<br>и где беру силы</div>
+    <div class="foot" style="color:var(--barn)"><b>глория талипова</b> | семья</div>
+  </div></div>
+
+  <!-- 5 ч/б море сверху, красный низ, записка на скотче -->
+  <div class="cell"><div class="tile">
+    <div class="ph bw" style="inset:0 0 auto 0; height:700px; background-image:url(ph/l6.jpg); background-position:50% 70%"></div>
+    <div style="position:absolute; inset:700px 0 0 0; background:var(--red)"></div>
+    <div class="ph bw" style="left:120px; top:780px; width:840px; height:420px; background-image:url(ph/g_lab2.jpg)"></div>
+    <div class="note" style="left:230px; top:360px; width:620px; padding:60px 50px 50px; transform:rotate(-3deg); text-align:center">
+      <div class="tape" style="left:225px; top:-26px; transform:rotate(4deg)"></div>
+      <div style="font-size:34px; line-height:1.8; text-transform:uppercase">что будет, если<br>перестать делать<br><span style="color:var(--red)">для галочки</span>?</div></div>
+    <div class="foot" style="color:#fff">глория талипова | бизнес</div>
+  </div></div>
+
+  <!-- 6 календарь: зелёная сетка, стикеры -->
+  <div class="cell"><div class="tile green">
+    <div class="cal">
+      <div>1</div><div>2</div><div>3</div><div>4</div>
+      <div>8</div><div>9</div><div>10</div><div>11</div>
+      <div>15</div><div>16</div><div>17</div><div>18</div>
+      <div>22</div><div>23</div><div>24</div><div>25</div>
+      <div>29</div><div>30</div><div>31</div><div></div></div>
+    <svg class="star" style="left:60px; top:90px" width="320" height="320" fill="var(--red)"><use href="#burst"/></svg>
+    <div style="position:absolute; left:70px; top:190px; width:290px; text-align:center; font-family:Younglovees; font-size:120px; line-height:.75; color:var(--paper); transform:rotate(-10deg)">встреча</div>
+    <div style="position:absolute; left:470px; top:600px; background:var(--teal); color:var(--paper); border-radius:30px; padding:16px 28px 8px; font-size:26px; text-transform:uppercase; transform:rotate(-3deg)">конференция?</div>
+    <div class="ph" style="left:300px; top:880px; width:240px; height:300px; background-image:url(ph/g_gold.jpg); border:10px solid #fff; transform:rotate(8deg); box-shadow:0 14px 30px rgba(0,0,0,.4)"></div>
+    <div style="position:absolute; right:40px; bottom:80px; font-family:Younglovees; font-size:150px; color:var(--paper)">декабрь</div>
+  </div></div>
+
+  <!-- 7 рамка в клетку, огромная цифра -->
+  <div class="cell"><div class="tile paperbg">
+    <div class="chk"></div>
+    <div style="position:absolute; left:0; right:0; top:170px; text-align:center; font-family:Younglovees; font-size:210px; color:var(--red); line-height:.8">третья ежегодная</div>
+    <div style="position:absolute; left:0; right:0; top:360px; text-align:center; font-size:420px; line-height:1.2; color:var(--red)">3</div>
+    <div style="position:absolute; left:120px; right:120px; top:920px; font-size:20px; line-height:2.6; text-transform:uppercase; color:var(--barn)">
+      <div style="display:flex; justify-content:space-between; border-bottom:2px dotted var(--barn)"><span>конференция</span><span>«влияние»</span></div>
+      <div style="display:flex; justify-content:space-between; border-bottom:2px dotted var(--barn)"><span>где</span><span>краснодар</span></div>
+      <div style="display:flex; justify-content:space-between; border-bottom:2px dotted var(--barn)"><span>кто</span><span>предприниматели</span></div></div>
+  </div></div>
+
+  <!-- 8 вырезка на тёмном, облачка слов -->
+  <div class="cell"><div class="tile" style="background:var(--ink)">
+    <div class="ph bw" style="left:40px; top:-40px; width:1000px; height:1778px; background-image:url(ph/cut_gloria.png); background-size:contain; background-repeat:no-repeat; background-position:50% 0"></div>
+    <div class="bubble" style="left:70px; top:200px; transform:rotate(-12deg)">что</div>
+    <div class="bubble" style="left:760px; top:250px; transform:rotate(9deg)">вы</div>
+    <div class="bubble" style="left:60px; top:560px; transform:rotate(6deg)">не</div>
+    <div class="bubble" style="left:690px; top:620px; transform:rotate(-8deg)">знали</div>
+    <div style="position:absolute; left:0; right:0; bottom:110px; text-align:center; font-family:Younglovees; font-size:230px; line-height:.8; color:var(--paper); text-shadow:0 4px 20px rgba(0,0,0,.7)">про glory group</div>
+  </div></div>
+
+  <!-- 9 фото сверху, огромное число и лесенка слов, «листай → дальше» -->
+  <div class="cell"><div class="tile paperbg grain">
+    <div class="ph" style="left:0; right:0; top:0; height:720px; background-image:url(ph/l0.jpg); background-position:50% 35%"></div>
+    <div style="position:absolute; left:56px; top:800px; font-size:190px; line-height:1.25; color:var(--barn)">14</div>
+    <div style="position:absolute; left:700px; top:790px; font-family:Younglovees; font-size:130px; line-height:.75; color:var(--red)">лет<br>&nbsp;в браке<br>&nbsp;&nbsp;и в деле</div>
+    <div class="bar" style="background:var(--barn); color:var(--paper)"><span>листай</span><i style="background:var(--paper)"></i><span>дальше →</span></div>
+  </div></div>
+</div>
+</div>
+
+
+<div class="lbl" style="margin-top:56px">Цвет по рубрикам</div>
+<div class="rub">
+  <div style="background:var(--paper); color:var(--barn)"><b>бизнес</b><p>Бумага + бордо, строгие подписи. Glory Group, сети, команда, решения собственника.</p></div>
+  <div style="background:var(--green); color:var(--paper)"><b>служение</b><p>Зелёный + бумага. Бизнес как служение, РЦХВЕ, конференции, кемпы.</p></div>
+  <div style="background:var(--red); color:var(--paper)"><b>семья и вера</b><p>Красный и живые фото. 14 лет брака, 4 сына, вера в будни.</p></div>
+  <div style="background:var(--barn); color:var(--paper)"><b>запуск ухода</b><p>Бордо + бирюза. Сериал «от идеи до полки».</p></div>
+</div>
+
+<!-- ===== рилс ===== -->
+<div class="sec">
+  <div class="sec-h"><div class="w">рилсы</div><div class="h">влияние</div></div>
+  <div class="lbl">Пример готового ролика · 9:16 · 43 сек</div>
+  <div class="reel">
+    <div class="phone"><video src="media/reel.mp4" poster="media/reel_poster.jpg" controls playsinline preload="metadata"></video></div>
+    <div>
+      <div class="how">
+        <div><b>весь экран</b><p>Глория в кадре целиком, без рамок. Лицо никогда не закрыто текстом, мягкие наезды.</p></div>
+        <div><b>слова в темп</b><p>Субтитры ровно её словами и окончаниями, одно и то же слово не пишется дважды.</p></div>
+        <div><b>за головой</b><p>Огромный заголовок ONDER стоит за ней — она вырезана и идёт поверх букв.</p></div>
+        <div><b>акценты</b><p>Ключевые слова — белым на красной плашке, ярлыки и постеры появляются под слово.</p></div>
+        <div><b>сцены</b><p>Разговор сменяется окошком на бумаге или бордо с крупными словами сверху и снизу.</p></div>
+        <div><b>звук</b><p>Голос чистый и непрерывный, лёгкие «тык» и «поп» на графику — тихо, под голос.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== выжимка из «смыслов блога» ===== -->
+<div class="sec">
+  <div class="sec-h"><div class="w">смыслы блога</div><div class="h">коротко</div></div>
+  <div class="lbl">Выжимка из карты смыслов · кто ты в блоге — три линии</div>
+  <div class="who">
+    <div style="background:var(--red); color:var(--paper)"><small>а · семья и вера</small><b>не идеальная картинка</b>
+      <p>Жена 14 лет, мама четырёх сыновей. Конфликты, доверие, воспитание, вера в будни — живое свидетельство, а не советы.</p></div>
+    <div style="background:var(--green); color:var(--paper)"><small>б · бизнес как служение</small><b>бизнес для царства</b>
+      <p>Бизнес — поле миссии. Союз РЦХВЕ по всей России: конференции, мастер-майнды, кемпы, работа с регионами.</p></div>
+    <div style="background:var(--paper); color:var(--barn)"><small>в · beauty-бизнес</small><b>взгляд собственника</b>
+      <p>Glory Group: Lovely, RILLY, LASHY, ELSHINE, HITto LASH, OH-MY-LASH, своё производство, «Золотое яблоко», «Л’Этуаль», запуск ухода.</p></div>
+  </div>
+  <div class="three">
+    <div><span class="w">образ</span><span class="h">смысл</span></div>
+    <div><span class="w">в трёх</span><span class="h">практика</span></div>
+    <div><span class="w">словах</span><span class="h">влияние</span></div>
+  </div>
+
+  <div class="lbl" style="margin-top:64px">Темы из карты → живые зацепки для рилсов</div>
+  <div class="hooks">
+    <div class="r hd"><div>как в карте</div><div>как цепляет</div></div>
+    <div class="r"><div>Почему семейные конфликты — не провал</div><div>«Мы с мужем поругались за час до конференции. Вот что было дальше»</div></div>
+    <div class="r"><div>Работа с сетями («Золотое яблоко»)</div><div>«Как наши ресницы попали в Золотое яблоко и сколько раз нам отказали»</div></div>
+    <div class="r"><div>Что такое бизнес как служение</div><div>«Я владею косметическим брендом и верю в Бога. Мне постоянно задают один вопрос»</div></div>
+    <div class="r"><div>5 практик, которые укрепляют брак</div><div>«3 правила, которые мы с мужем не нарушаем 14 лет»</div></div>
+    <div class="r"><div>Почему я не в операционке</div><div>«Я две недели не была в офисе — и это лучшее, что случилось с компанией»</div></div>
+    <div class="r"><div>История нового продукта</div><div>Сериал «Запускаем уход с нуля», серия 1</div></div>
+  </div>
+
+</div>
+</div>
+
+<script>
+// строки ONDER подгоняются под ширину (на слайде — 952 px, макс. кегль 150)
+Promise.all([document.fonts.load('100px Onder'), document.fonts.load('100px Younglovees')]).then(() => {
+  document.querySelectorAll('.fit').forEach((el) => {
+    const w = +(el.dataset.w || 952), max = +(el.dataset.max || 150);
+    el.style.display = 'inline-block'; el.style.fontSize = '100px';
+    const k = w / el.getBoundingClientRect().width * (el.closest('.tile') ? 0.46296 : 1);
+    el.style.fontSize = Math.min(max, 100 * k) + 'px';
+    el.style.display = 'block';
+  });
+  fitSheet();
+});
+// лист 1660 px вписывается в ширину окна (на телефоне — мельче, но целиком)
+function fitSheet() {
+  // на большом мониторе лист не шире 1200 px и по центру — видно больше сразу
+  const k = Math.min(document.documentElement.clientWidth, 1200) / 1660;
+  document.getElementById('sheet').style.zoom = k;
+}
+addEventListener('resize', fitSheet);
+</script>
+</body></html>
